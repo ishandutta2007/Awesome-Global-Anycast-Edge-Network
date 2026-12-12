@@ -1,104 +1,110 @@
-# Awesome-Global-Anycast-Edge-Network
+![Awesome Global Anycast Edge Network](./assets/banner.svg)
 
-# Awesome-Global-Anycast-Edge-Network
-> Top Global Anycast Edge Network (Opensource) 🌟 Star if you like it! 🌟
+# 🌐 Awesome Global Anycast Edge Network
 
-A curated list of leading commercial anycast edge networks and the open-source software, protocols, and building blocks that enable self-hosted, anycast-based global traffic distribution. The primary focus is on **open-source** routing daemons, GeoDNS engines, edge control planes, and DDoS mitigation tooling that can be assembled into a private anycast edge network.
+<a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-%E2%9C%94-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a> <a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a> <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow" /></a>
 
-## Contents
-- [SaaS / Hosted Platforms](#saas--hosted-platforms)
-- [Open-Source Frameworks & Libraries](#open-source-frameworks--libraries)
-- [Open-Source Self-Hosted Platforms](#open-source-self-hosted-platforms)
-- [Related Open-Source Building Blocks](#related-open-source-building-blocks)
-- [Contributing](#contributing)
+> **Top Global Anycast Edge Network (Open-Source & Commercial)** 🌟 *Star this repository if you find it useful!* 🌟
+
+A curated directory of **global anycast edge networks**, **open-source BGP routing daemons**, **GeoDNS / GSLB engines**, **self-hosted CDN control planes**, and **DDoS mitigation** tooling. Whether you are evaluating commercial anycast CDN providers or building a private, self-hosted anycast edge network on bare metal or cloud infrastructure, this list covers the core protocols, software, and platforms.
 
 ---
 
-## SaaS / Hosted Platforms
+## 📑 Contents
 
-*Commercial cloud-based anycast edge networks and content delivery platforms.*
-
-- **Cloudflare Global Anycast Network** – One of the largest anycast networks, spanning 320+ cities. Advertises the same IP prefixes globally via BGP, using ECMP and adaptive routing to direct traffic to the nearest healthy data center [citation:3].
-- **Fastly** – Edge cloud platform using anycast as its foundation, with an advanced "Individual Provider Anycast" approach that optimizes routing per ISP based on real-time round-trip time measurements [citation:4].
-- **Akamai** – Global content delivery and edge security platform. Uses anycast routing combined with proprietary mapping schemes (Edge IP Binding) to direct clients to optimal edge servers while supporting fixed IP ranges for enterprise customers [citation:5].
-- **Amazon CloudFront** – AWS content delivery network. Offers Anycast static IPs (21 IPv4 addresses) that route to the nearest CloudFront point of presence, primarily for zero-rating partnerships and enterprise firewall whitelisting [citation:6].
-- **Edgio** – Edge network and CDN platform. Research indicates Edgio deploys regional IP anycast, partitioning sites and clients along continent or country borders to reduce latency compared to global anycast [citation:7].
-- **Bunny.net** – Content delivery and edge platform. Offers anycast endpoints for Magic Containers, mapping containers to anycast IPs for direct nearest-node routing (without built-in DDoS protection on the anycast path) [citation:8].
-- **Imperva** – Cybersecurity platform with a globally distributed anycast network used for DNS protection, DDoS mitigation, and application delivery. Research notes Imperva deploys regional anycast with country/continent partitioning [citation:7][citation:9].
-- **NS1 (IBM NS1 Connect)** – Enterprise DNS and traffic management platform built on a global anycast network with 26+ points of presence across six continents, offering real-time traffic steering and failover [citation:10].
-- **Subspace** – Dedicated global network with 100+ PoPs and proprietary AI-driven anycast routing ("weather-mapping") designed for real-time applications like WebRTC, with always-on inline DDoS protection [citation:11].
-- **Gcore** – Edge network and cloud provider. Uses anycast IP addresses to route traffic to the nearest PoP for DDoS filtering via Edge Proxy, then forwards clean traffic to origin servers [citation:12].
+- [📊 Sector Overview & Market Dynamics](#-sector-overview--market-dynamics)
+- [☁️ SaaS / Hosted Anycast Edge Platforms](#️-saas--hosted-anycast-edge-platforms)
+- [🧰 Open-Source Frameworks & Libraries](#-open-source-frameworks--libraries)
+- [🏗️ Open-Source Self-Hosted Platforms](#️-open-source-self-hosted-platforms)
+- [🛡️ Related Open-Source Building Blocks](#️-related-open-source-building-blocks)
+- [🤝 Contributing](#-contributing)
 
 ---
 
-## Open-Source Frameworks & Libraries
+## 📊 Sector Overview & Market Dynamics
 
-*Libraries, daemons, and plugins that provide the primitives for building anycast routing, GeoDNS steering, and global server load balancing.*
-
-- **BIRD (BIRD Internet Routing Daemon)** – The de facto open-source routing daemon for anycast deployments. Advertises anycast prefixes via BGP, supports BFD for fast failover, and is used by Wikimedia, Cloudflare-adjacent projects, and countless self-hosted anycast setups [citation:2][citation:25].  
-  `https://gitlab.nic.cz/labs/bird`
-
-- **ExaBGP** – A flexible BGP route announcement tool written in Python, widely used for anycast service IP advertisement. Enables scripts to announce/withdraw routes based on health checks, ideal for building anycast CDN edge nodes on commodity servers [citation:21].  
-  `https://github.com/Exa-Networks/exabgp`
-
-- **gdnsd** – Authoritative-only, GeoIP-aware DNS server written in C. Provides geographic balancing, redirection, and service-state-conscious failover via plugins. GPLv3 licensed. A practical building block for self-hosted GSLB using GeoIP2 databases [citation:18][citation:24].  
-  `https://github.com/blblack/gdnsd`
-
-- **PowerDNS (geoip backend)** – Open-source authoritative DNS server with a `geoip` backend plugin that performs geolocation-based routing. Returns different PoP IPs based on client continent/country, forming the "routing brain" of a private CDN [citation:14][citation:30].  
-  `https://github.com/PowerDNS/pdns`
-
-- **CoreDNS-GSLB** – A CoreDNS plugin providing Global Server Load Balancing with health monitoring (HTTP/TCP/ICMP/gRPC/Lua), GeoIP-based routing (MaxMind), failover, weighted/round-robin selection, and Prometheus metrics. Designed for non-Kubernetes infrastructures (VMs, bare metal, hybrid) [citation:22][citation:28].  
-  `https://github.com/dmachard/coredns-gslb`
-
-- **K8gb (Kubernetes Global Balancer)** – CNCF incubating project for cloud-native GSLB. Uses CoreDNS and ExternalDNS to provide DNS-based global traffic management and automatic failover across multiple Kubernetes clusters and regions [citation:16].  
-  `https://github.com/k8gb-io/k8gb`
-
-- **BCG (BIRD Configuration Generator)** – A Go utility that reads a simple config file (YAML/TOML/JSON) and outputs BIRD configuration files with RPKI, IRR, and max-prefix filters pulled automatically from PeeringDB. Built by an anycast CDN author to automate BGP config across PoPs [citation:2].  
-  *(Search GitHub for "BCG BIRD Configuration Generator" by the APNIC blog author)*
+The global **Content Delivery Network (CDN)** and **anycast edge networking** market is estimated at roughly **$25–30+ billion** annually and continues to expand alongside edge computing, real-time applications, and automated DDoS mitigation demand. The sector is **moderately concentrated** with strong economies of scale (global PoP footprint, peering, and transit capacity), where hyperscalers and major edge providers (such as Amazon CloudFront, Cloudflare, Akamai, and Fastly) capture a large share of enterprise traffic while specialized regional and open-source/self-hosted solutions compete on latency, cost, and operational control.
 
 ---
 
-## Open-Source Self-Hosted Platforms
+## ☁️ SaaS / Hosted Anycast Edge Platforms
 
-*Complete or near-complete platforms designed to be self-hosted as alternatives to commercial anycast edge infrastructure.*
+*Commercial cloud-based anycast edge networks, CDNs, and managed DNS/security platforms, sorted by **Company Size (Revenue / Valuation)** descending.*
 
-- **EdgeFabric** – A distributed edge networking platform that orchestrates a global fleet of nodes to deliver **anycast IP services, authoritative DNS, CDN, and edge-to-private-network routing** from a single control plane. Go-based, early-stage but directly targets the anycast edge use case [citation:1][citation:13].  
-  `https://github.com/jmcleod/edgefabric`
-
-- **Luna Edge** – An edge infrastructure control plane treating edge delivery as a state propagation problem. Manages authoritative DNS state, HTTP routing/TLS entry, certificate issuance, and Kubernetes-derived intent, streamed from master to slave runtimes for local traffic serving. GPL-3.0 licensed [citation:17].  
-  `https://github.com/jabberwocky238/luna-edge`
-
-- **Makiatto** – A self-organizing global CDN in Rust. Deploy one binary per Linux server; nodes auto-discover, form a WireGuard mesh, run embedded GeoDNS, and coordinate geographic routing with automatic SSL and content sync. No external load balancers or orchestration required [citation:29].  
-  `https://github.com/makiatto/makiatto` (or search crates.io `makiatto-cli`)
-
----
-
-## Related Open-Source Building Blocks
-
-*Tools that address specific components of an anycast edge network—DDoS mitigation, health checking, or route management—without being full platforms.*
-
-- **anycast-healthchecker** – A daemon (used by Wikimedia) that monitors local anycast services and withdraws BGP route advertisements via BIRD when a service fails. Provides sub-second failover for anycast VIPs .  
-  *(Search GitHub for "anycast-healthchecker" by Wikimedia or community forks)*
-
-- **FastNetMon Community + FastACL Community** – Open-source DDoS detection (FastNetMon) and high-performance inline filtering (FastACL, an FD.io VPP plugin) that together form an open DDoS scrubbing pipeline on commodity hardware. FastACL supports FlowSpec-style filtering at hundreds of Gbps [citation:26].  
-  `https://github.com/pavel-odintsov/fastnetmon`  
-  `https://github.com/Pavel-odintsov/fastacl` (FastACL)
-
-- **Net Ward** – A user-space deception layer reverse proxy that deflects DDoS and bot probes with harmless mirror responses. Apache-2.0 licensed. Useful as an application-layer complement to network-layer anycast DDoS absorption [citation:20].  
-  `https://github.com/Dragon-Lady/netward-standalone`
+| Platform | Company Size (Revenue / Valuation) | Starting Tier Pricing | Free Tier Limit | Key Anycast & Edge Capabilities |
+| :--- | :--- | :--- | :--- | :--- |
+| **Amazon CloudFront** | AWS ~$184B+ annual run-rate; Amazon $3T+ market cap | **$0.085/GB** pay-as-you-go (NA/EU) | **Always-free:** 1 TB/month data transfer out, 10M HTTP/HTTPS requests, 2M CloudFront Functions invocations | 21 Anycast static IPv4 addresses routing to nearest PoP for enterprise allowlisting & zero-rating |
+| **Cloudflare** | ~$2.51B–$2.73B TTM revenue; ~$35B–$45B+ market cap | **$25/month** (Pro), **$200/month** (Business) | **Free-forever:** Unmetered DDoS & static Anycast CDN, Universal SSL, DNS, Workers (100K req/day), R2 (10 GB/mo) | 320+ cities; BGP anycast with ECMP and adaptive routing to nearest healthy data center |
+| **Akamai** | ~$4.39B TTM revenue; ~$14B–$16B market cap | Custom enterprise CDN contracts (Akamai Cloud VPS from **$5/month**) | Limited-time trials for Ion CDN & App/API Protector; freemium Page Integrity basic tier | Global anycast routing with Edge IP Binding and fixed IP ranges for enterprise |
+| **Imperva (Thales)** | ~$500M+ revenue; acquired by Thales for **$3.6B** | Pro/Business from **~$50–$200+/month** (enterprise custom) | **30-day** evaluation trial for WAAP & DDoS protection (no permanent free tier) | Regional anycast with country/continent partitioning for DNS, DDoS, and app delivery |
+| **Fastly** | ~$738M TTM revenue; ~$1.5B–$2.9B market cap | Pay-as-you-go (**$0** base fee; bandwidth from **$0.12/GB** NA/EU) | **Free Developer Account** with monthly network & compute allowances (credit card required) | Individual Provider Anycast optimizing routing per ISP via real-time RTT measurements |
+| **Edgio** | ~$350M–$400M historical revenue (Chapter 11 / assets sold) | Custom enterprise contracts (historically **~$0.04/GB** initial tier) | No permanent free tier; historically enterprise POC/trial only | Regional IP anycast partitioning sites/clients along continent or country borders |
+| **Gcore** | **$80M+** annual revenue (privately held) | Pay-as-you-go (**$0** monthly base fee) | **Free-forever:** 1 TB/month CDN traffic, 10,000 image optimizations, free Managed DNS | Anycast IPs routing to nearest PoP for inline DDoS filtering via Edge Proxy |
+| **Bunny.net** | ~$9M–$13M est. revenue ($6M Series A, private) | **$1/month** minimum (**$0.01/GB** Standard NA/EU; **$0.005/GB** Volume) | **14-day** free trial for CDN + **free-forever** Bunny DNS tier | Anycast endpoints for Magic Containers with direct nearest-node routing |
+| **NS1 (IBM NS1 Connect)** | IBM subsidiary (acquired 2023; standalone undisclosed) | Essentials from **~$99–$108/month** | **Free Developer Account** for authoritative DNS with full API access (query-capped) | Global anycast DNS across 26+ PoPs on six continents with real-time traffic steering |
+| **Subspace** | Private / undisclosed venture metrics | Usage-based real-time network & WebRTC pricing | **Free starting developer tier** with full API access for voice/video/gaming prototypes | 100+ PoPs with AI-driven anycast routing ("weather-mapping") and inline DDoS protection |
 
 ---
 
-## Contributing
+## 🧰 Open-Source Frameworks & Libraries
+
+*BGP routing daemons, GeoDNS servers, and GSLB plugins for building anycast edge infrastructure, sorted by **GitHub Stars** descending.*
+
+- **CoreDNS** [![GitHub stars](https://img.shields.io/github/stars/coredns/coredns?style=social&color=white)](https://github.com/coredns/coredns/stargazers) – CNCF graduated DNS server written in Go with a flexible plugin chain, widely used for service discovery, authoritative DNS, and GSLB extensions.
+- **PowerDNS (geoip backend)** [![GitHub stars](https://img.shields.io/github/stars/PowerDNS/pdns?style=social&color=white)](https://github.com/PowerDNS/pdns/stargazers) – Open-source authoritative DNS server with a `geoip` backend plugin that performs geolocation-based routing, forming the "routing brain" of a private CDN.
+- **FRRouting (FRR)** [![GitHub stars](https://img.shields.io/github/stars/FRRouting/frr?style=social&color=white)](https://github.com/FRRouting/frr/stargazers) – Full-featured open-source IP routing protocol suite (BGP, OSPF, IS-IS, BFD) for Linux/Unix platforms, commonly used for anycast prefix advertisement and spine-leaf/edge routing.
+- **GoBGP** [![GitHub stars](https://img.shields.io/github/stars/osrg/gobgp?style=social&color=white)](https://github.com/osrg/gobgp/stargazers) – Open-source BGP implementation written in Go, designed for programmatic route injection, gRPC control, and integration with cloud-native edge networks.
+- **ExaBGP** [![GitHub stars](https://img.shields.io/github/stars/Exa-Networks/exabgp?style=social&color=white)](https://github.com/Exa-Networks/exabgp/stargazers) – Flexible BGP route announcement tool written in Python, widely used for anycast service IP advertisement and health-check-driven route withdrawal.
+- **K8gb (Kubernetes Global Balancer)** [![GitHub stars](https://img.shields.io/github/stars/k8gb-io/k8gb?style=social&color=white)](https://github.com/k8gb-io/k8gb/stargazers) – CNCF incubating project for cloud-native GSLB using CoreDNS and ExternalDNS for global traffic management and failover across Kubernetes clusters.
+- **Knot DNS** [![GitHub stars](https://img.shields.io/github/stars/CZ-NIC/knot?style=social&color=white)](https://github.com/CZ-NIC/knot/stargazers) – High-performance authoritative-only DNS server by CZ.NIC with GeoIP/EDNS Client Subnet support, commonly deployed on anycast DNS constellations.
+- **CoreDNS-GSLB** [![GitHub stars](https://img.shields.io/github/stars/dmachard/coredns-gslb?style=social&color=white)](https://github.com/dmachard/coredns-gslb/stargazers) – CoreDNS plugin providing Global Server Load Balancing with HTTP/TCP/ICMP/gRPC/Lua health checks, MaxMind GeoIP routing, and Prometheus metrics for VMs and bare metal.
+- **BIRD (BIRD Internet Routing Daemon)** *(GitLab: `gitlab.nic.cz/labs/bird`)* – The de facto open-source routing daemon for anycast deployments, supporting BGP and BFD for fast failover; used by Wikimedia and countless self-hosted anycast setups.
+- **gdnsd** *(Authoritative GeoIP DNS)* – Authoritative-only, GeoIP-aware DNS server written in C (GPLv3) providing geographic balancing, redirection, and service-state-conscious failover.
+- **BCG (BIRD Configuration Generator)** – Go utility that reads YAML/TOML/JSON and outputs BIRD configs with RPKI, IRR, and max-prefix filters pulled from PeeringDB.
+
+---
+
+## 🏗️ Open-Source Self-Hosted Platforms
+
+*Complete or near-complete platforms designed to be self-hosted as alternatives to commercial anycast edge infrastructure, sorted by **GitHub Stars** descending.*
+
+- **EdgeFabric** [![GitHub stars](https://img.shields.io/github/stars/jmcleod/edgefabric?style=social&color=white)](https://github.com/jmcleod/edgefabric/stargazers) – Distributed edge networking platform in Go that orchestrates a global fleet of nodes to deliver **anycast IP services, authoritative DNS, CDN, and edge-to-private-network routing** from a single control plane.
+- **Luna Edge** [![GitHub stars](https://img.shields.io/github/stars/jabberwocky238/luna-edge?style=social&color=white)](https://github.com/jabberwocky238/luna-edge/stargazers) – Edge infrastructure control plane (GPL-3.0) treating edge delivery as a state propagation problem, streaming authoritative DNS, HTTP/TLS routing, and certificate state to edge runtimes.
+- **Makiatto** *(crates.io: `makiatto-cli`)* – Self-organizing global CDN in Rust; deploy one binary per Linux server to auto-discover nodes, form a WireGuard mesh, run embedded GeoDNS, and coordinate geographic routing with automatic SSL.
+
+---
+
+## 🛡️ Related Open-Source Building Blocks
+
+*Tools that address specific components of an anycast edge network—DDoS mitigation, BGP monitoring, health checking, or deception proxies—sorted by **GitHub Stars** descending.*
+
+- **FastNetMon Community** [![GitHub stars](https://img.shields.io/github/stars/pavel-odintsov/fastnetmon?style=social&color=white)](https://github.com/pavel-odintsov/fastnetmon/stargazers) – High-performance open-source DDoS detector (sFlow/NetFlow/IPFIX/mirror) that pairs with BGP/FlowSpec or FastACL to form an automated DDoS scrubbing pipeline.
+- **BGPalerter** [![GitHub stars](https://img.shields.io/github/stars/nttgin/BGPalerter?style=social&color=white)](https://github.com/nttgin/BGPalerter/stargazers) – Self-configuring BGP monitoring and alerting tool by NTT that detects prefix hijacks, RPKI invalid announcements, and visibility loss in real time.
+- **Net Ward** [![GitHub stars](https://img.shields.io/github/stars/Dragon-Lady/netward-standalone?style=social&color=white)](https://github.com/Dragon-Lady/netward-standalone/stargazers) – User-space deception layer reverse proxy (Apache-2.0) that deflects DDoS and bot probes with harmless mirror responses as an application-layer complement to anycast DDoS absorption.
+- **anycast-healthchecker** *(Wikimedia)* – Daemon that monitors local anycast services and withdraws BGP route advertisements via BIRD when a service fails, providing sub-second failover for anycast VIPs.
+
+---
+
+## 🤝 Contributing
 
 Contributions are welcome! If you know of an open-source anycast routing tool, GeoDNS engine, edge control plane, or DDoS mitigation component that should be included, please open a pull request.
 
 **Guidelines:**
-- Open-source tools are prioritized.
-- Include a brief description and the repository link.
-- Ensure the tool is actively maintained or has meaningful working code.
-- For early-stage projects, note the maturity level.
+- ✅ Open-source tools are prioritized.
+- 🔗 Include a brief description, repository link, and GitHub stars badge.
+- 🛠️ Ensure the tool is actively maintained or has meaningful working code.
+- 🌱 For early-stage projects, note the maturity level.
 
 ---
 
-🌟 **Star this repo if you find it useful!** 🌟
+## ⭐ Star History
+
+[![Star History Chart](https://star-history.dera.page/svg?repos=ishandutta2007/Awesome-Global-Anycast-Edge-Network&type=date&legend=top-left)](https://star-history.dera.page/#ishandutta2007/Awesome-Global-Anycast-Edge-Network&type=date&legend=top-left)
+
+---
+
+## 💖 Support
+
+Thank you for exploring **Awesome Global Anycast Edge Network**! If this directory helped you discover anycast routing tools, GeoDNS engines, or edge platforms, please consider giving it a ⭐ **star**, 🍴 **forking** it, or **sharing** it with your network.
+
+☕ Want to support ongoing curation and open-source work? [Buy me a coffee via GitHub Sponsors](https://github.com/sponsors/ishandutta2007).

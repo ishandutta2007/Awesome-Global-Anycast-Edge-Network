@@ -48,16 +48,16 @@ The global **Content Delivery Network (CDN)** and **anycast edge networking** ma
 
 ## 🧰 Open-Source Frameworks & Libraries
 
-*BGP routing daemons, GeoDNS servers, and GSLB plugins for building anycast edge infrastructure, sorted by **GitHub Stars** descending.*
+*BGP routing daemons, GeoDNS servers, and GSLB plugins for building anycast edge infrastructure, sorted by **GitHub_Stars** descending.*
 
-- **CoreDNS** [![GitHub stars](https://img.shields.io/github/stars/coredns/coredns?style=social&color=white)](https://github.com/coredns/coredns/stargazers) – CNCF graduated DNS server written in Go with a flexible plugin chain, widely used for service discovery, authoritative DNS, and GSLB extensions.
-- **PowerDNS (geoip backend)** [![GitHub stars](https://img.shields.io/github/stars/PowerDNS/pdns?style=social&color=white)](https://github.com/PowerDNS/pdns/stargazers) – Open-source authoritative DNS server with a `geoip` backend plugin that performs geolocation-based routing, forming the "routing brain" of a private CDN.
-- **FRRouting (FRR)** [![GitHub stars](https://img.shields.io/github/stars/FRRouting/frr?style=social&color=white)](https://github.com/FRRouting/frr/stargazers) – Full-featured open-source IP routing protocol suite (BGP, OSPF, IS-IS, BFD) for Linux/Unix platforms, commonly used for anycast prefix advertisement and spine-leaf/edge routing.
-- **GoBGP** [![GitHub stars](https://img.shields.io/github/stars/osrg/gobgp?style=social&color=white)](https://github.com/osrg/gobgp/stargazers) – Open-source BGP implementation written in Go, designed for programmatic route injection, gRPC control, and integration with cloud-native edge networks.
-- **ExaBGP** [![GitHub stars](https://img.shields.io/github/stars/Exa-Networks/exabgp?style=social&color=white)](https://github.com/Exa-Networks/exabgp/stargazers) – Flexible BGP route announcement tool written in Python, widely used for anycast service IP advertisement and health-check-driven route withdrawal.
-- **K8gb (Kubernetes Global Balancer)** [![GitHub stars](https://img.shields.io/github/stars/k8gb-io/k8gb?style=social&color=white)](https://github.com/k8gb-io/k8gb/stargazers) – CNCF incubating project for cloud-native GSLB using CoreDNS and ExternalDNS for global traffic management and failover across Kubernetes clusters.
-- **Knot DNS** [![GitHub stars](https://img.shields.io/github/stars/CZ-NIC/knot?style=social&color=white)](https://github.com/CZ-NIC/knot/stargazers) – High-performance authoritative-only DNS server by CZ.NIC with GeoIP/EDNS Client Subnet support, commonly deployed on anycast DNS constellations.
-- **CoreDNS-GSLB** [![GitHub stars](https://img.shields.io/github/stars/dmachard/coredns-gslb?style=social&color=white)](https://github.com/dmachard/coredns-gslb/stargazers) – CoreDNS plugin providing Global Server Load Balancing with HTTP/TCP/ICMP/gRPC/Lua health checks, MaxMind GeoIP routing, and Prometheus metrics for VMs and bare metal.
+- **CoreDNS** [![GitHub_Stars](https://img.shields.io/github/stars/coredns/coredns?style=social&color=white)](https://github.com/coredns/coredns/stargazers) – CNCF graduated DNS server written in Go with a flexible plugin chain, widely used for service discovery, authoritative DNS, and GSLB extensions.
+- **PowerDNS (geoip backend)** [![GitHub_Stars](https://img.shields.io/github/stars/PowerDNS/pdns?style=social&color=white)](https://github.com/PowerDNS/pdns/stargazers) – Open-source authoritative DNS server with a `geoip` backend plugin that performs geolocation-based routing, forming the "routing brain" of a private CDN.
+- **FRRouting (FRR)** [![GitHub_Stars](https://img.shields.io/github/stars/FRRouting/frr?style=social&color=white)](https://github.com/FRRouting/frr/stargazers) – Full-featured open-source IP routing protocol suite (BGP, OSPF, IS-IS, BFD) for Linux/Unix platforms, commonly used for anycast prefix advertisement and spine-leaf/edge routing.
+- **GoBGP** [![GitHub_Stars](https://img.shields.io/github/stars/osrg/gobgp?style=social&color=white)](https://github.com/osrg/gobgp/stargazers) – Open-source BGP implementation written in Go, designed for programmatic route injection, gRPC control, and integration with cloud-native edge networks.
+- **ExaBGP** [![GitHub_Stars](https://img.shields.io/github/stars/Exa-Networks/exabgp?style=social&color=white)](https://github.com/Exa-Networks/exabgp/stargazers) – Flexible BGP route announcement tool written in Python, widely used for anycast service IP advertisement and health-check-driven route withdrawal.
+- **K8gb (Kubernetes Global Balancer)** [![GitHub_Stars](https://img.shields.io/github/stars/k8gb-io/k8gb?style=social&color=white)](https://github.com/k8gb-io/k8gb/stargazers) – CNCF incubating project for cloud-native GSLB using CoreDNS and ExternalDNS for global traffic management and failover across Kubernetes clusters.
+- **Knot DNS** [![GitHub_Stars](https://img.shields.io/github/stars/CZ-NIC/knot?style=social&color=white)](https://github.com/CZ-NIC/knot/stargazers) – High-performance authoritative-only DNS server by CZ.NIC with GeoIP/EDNS Client Subnet support, commonly deployed on anycast DNS constellations.
+- **CoreDNS-GSLB** [![GitHub_Stars](https://img.shields.io/github/stars/dmachard/coredns-gslb?style=social&color=white)](https://github.com/dmachard/coredns-gslb/stargazers) – CoreDNS plugin providing Global Server Load Balancing with HTTP/TCP/ICMP/gRPC/Lua health checks, MaxMind GeoIP routing, and Prometheus metrics for VMs and bare metal.
 - **BIRD (BIRD Internet Routing Daemon)** *(GitLab: `gitlab.nic.cz/labs/bird`)* – The de facto open-source routing daemon for anycast deployments, supporting BGP and BFD for fast failover; used by Wikimedia and countless self-hosted anycast setups.
 - **gdnsd** *(Authoritative GeoIP DNS)* – Authoritative-only, GeoIP-aware DNS server written in C (GPLv3) providing geographic balancing, redirection, and service-state-conscious failover.
 - **BCG (BIRD Configuration Generator)** – Go utility that reads YAML/TOML/JSON and outputs BIRD configs with RPKI, IRR, and max-prefix filters pulled from PeeringDB.
@@ -66,21 +66,21 @@ The global **Content Delivery Network (CDN)** and **anycast edge networking** ma
 
 ## 🏗️ Open-Source Self-Hosted Platforms
 
-*Complete or near-complete platforms designed to be self-hosted as alternatives to commercial anycast edge infrastructure, sorted by **GitHub Stars** descending.*
+*Complete or near-complete platforms designed to be self-hosted as alternatives to commercial anycast edge infrastructure, sorted by **GitHub_Stars** descending.*
 
-- **EdgeFabric** [![GitHub stars](https://img.shields.io/github/stars/jmcleod/edgefabric?style=social&color=white)](https://github.com/jmcleod/edgefabric/stargazers) – Distributed edge networking platform in Go that orchestrates a global fleet of nodes to deliver **anycast IP services, authoritative DNS, CDN, and edge-to-private-network routing** from a single control plane.
-- **Luna Edge** [![GitHub stars](https://img.shields.io/github/stars/jabberwocky238/luna-edge?style=social&color=white)](https://github.com/jabberwocky238/luna-edge/stargazers) – Edge infrastructure control plane (GPL-3.0) treating edge delivery as a state propagation problem, streaming authoritative DNS, HTTP/TLS routing, and certificate state to edge runtimes.
+- **EdgeFabric** [![GitHub_Stars](https://img.shields.io/github/stars/jmcleod/edgefabric?style=social&color=white)](https://github.com/jmcleod/edgefabric/stargazers) – Distributed edge networking platform in Go that orchestrates a global fleet of nodes to deliver **anycast IP services, authoritative DNS, CDN, and edge-to-private-network routing** from a single control plane.
+- **Luna Edge** [![GitHub_Stars](https://img.shields.io/github/stars/jabberwocky238/luna-edge?style=social&color=white)](https://github.com/jabberwocky238/luna-edge/stargazers) – Edge infrastructure control plane (GPL-3.0) treating edge delivery as a state propagation problem, streaming authoritative DNS, HTTP/TLS routing, and certificate state to edge runtimes.
 - **Makiatto** *(crates.io: `makiatto-cli`)* – Self-organizing global CDN in Rust; deploy one binary per Linux server to auto-discover nodes, form a WireGuard mesh, run embedded GeoDNS, and coordinate geographic routing with automatic SSL.
 
 ---
 
 ## 🛡️ Related Open-Source Building Blocks
 
-*Tools that address specific components of an anycast edge network—DDoS mitigation, BGP monitoring, health checking, or deception proxies—sorted by **GitHub Stars** descending.*
+*Tools that address specific components of an anycast edge network—DDoS mitigation, BGP monitoring, health checking, or deception proxies—sorted by **GitHub_Stars** descending.*
 
-- **FastNetMon Community** [![GitHub stars](https://img.shields.io/github/stars/pavel-odintsov/fastnetmon?style=social&color=white)](https://github.com/pavel-odintsov/fastnetmon/stargazers) – High-performance open-source DDoS detector (sFlow/NetFlow/IPFIX/mirror) that pairs with BGP/FlowSpec or FastACL to form an automated DDoS scrubbing pipeline.
-- **BGPalerter** [![GitHub stars](https://img.shields.io/github/stars/nttgin/BGPalerter?style=social&color=white)](https://github.com/nttgin/BGPalerter/stargazers) – Self-configuring BGP monitoring and alerting tool by NTT that detects prefix hijacks, RPKI invalid announcements, and visibility loss in real time.
-- **Net Ward** [![GitHub stars](https://img.shields.io/github/stars/Dragon-Lady/netward-standalone?style=social&color=white)](https://github.com/Dragon-Lady/netward-standalone/stargazers) – User-space deception layer reverse proxy (Apache-2.0) that deflects DDoS and bot probes with harmless mirror responses as an application-layer complement to anycast DDoS absorption.
+- **FastNetMon Community** [![GitHub_Stars](https://img.shields.io/github/stars/pavel-odintsov/fastnetmon?style=social&color=white)](https://github.com/pavel-odintsov/fastnetmon/stargazers) – High-performance open-source DDoS detector (sFlow/NetFlow/IPFIX/mirror) that pairs with BGP/FlowSpec or FastACL to form an automated DDoS scrubbing pipeline.
+- **BGPalerter** [![GitHub_Stars](https://img.shields.io/github/stars/nttgin/BGPalerter?style=social&color=white)](https://github.com/nttgin/BGPalerter/stargazers) – Self-configuring BGP monitoring and alerting tool by NTT that detects prefix hijacks, RPKI invalid announcements, and visibility loss in real time.
+- **Net Ward** [![GitHub_Stars](https://img.shields.io/github/stars/Dragon-Lady/netward-standalone?style=social&color=white)](https://github.com/Dragon-Lady/netward-standalone/stargazers) – User-space deception layer reverse proxy (Apache-2.0) that deflects DDoS and bot probes with harmless mirror responses as an application-layer complement to anycast DDoS absorption.
 - **anycast-healthchecker** *(Wikimedia)* – Daemon that monitors local anycast services and withdraws BGP route advertisements via BIRD when a service fails, providing sub-second failover for anycast VIPs.
 
 ---
@@ -91,7 +91,7 @@ Contributions are welcome! If you know of an open-source anycast routing tool, G
 
 **Guidelines:**
 - ✅ Open-source tools are prioritized.
-- 🔗 Include a brief description, repository link, and GitHub stars badge.
+- 🔗 Include a brief description, repository link, and GitHub_Stars_Badge.
 - 🛠️ Ensure the tool is actively maintained or has meaningful working code.
 - 🌱 For early-stage projects, note the maturity level.
 
